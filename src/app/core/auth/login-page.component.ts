@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
@@ -42,8 +49,11 @@ import { AuthService } from './auth.service';
   styles: [
     `
       :host {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        background: var(--bg, #f5f5f5);
         display: flex;
-        min-height: 100vh;
         align-items: center;
         justify-content: center;
       }
@@ -68,9 +78,16 @@ import { AuthService } from './auth.service';
     `,
   ],
 })
-export class LoginPageComponent {
+export class LoginPageComponent implements OnInit {
   private _auth = inject(AuthService);
   private _router = inject(Router);
+  private _el = inject(ElementRef<HTMLElement>);
+
+  ngOnInit(): void {
+    // Re-parent onto <body> so the fixed overlay covers the sidebar/header too
+    // (an ancestor in the app shell creates its own containing block).
+    document.body.appendChild(this._el.nativeElement);
+  }
 
   email = '';
   password = '';

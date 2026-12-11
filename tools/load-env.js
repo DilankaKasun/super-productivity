@@ -34,7 +34,7 @@ const REQUIRED_ENV_KEYS = [
 // These can be accessed with getEnvOptional() without strict typing
 const OPTIONAL_ENV_KEYS = [
   'SUPABASE_URL',
-  'SUPABASE_ANON_KEY',
+  'SUPABASE_PUBLISHABLE_KEY',
   'UNSPLASH_KEY',
   'UNSPLASH_CLIENT_ID',
   'ONEDRIVE_CLIENT_ID',

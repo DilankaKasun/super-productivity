@@ -5,7 +5,7 @@ import { getEnvOptional } from '../../util/env';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly _url = getEnvOptional('SUPABASE_URL');
-  private readonly _key = getEnvOptional('SUPABASE_ANON_KEY');
+  private readonly _key = getEnvOptional('SUPABASE_PUBLISHABLE_KEY');
   private readonly _client: SupabaseClient | null =
     this._url && this._key ? createClient(this._url, this._key) : null;
 
