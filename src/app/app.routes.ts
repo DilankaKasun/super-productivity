@@ -12,9 +12,11 @@ import {
 } from './app.guard';
 
 import { TagTaskPageComponent } from './pages/tag-task-page/tag-task-page.component';
+import { authGuard } from './core/auth/auth.guard';
+import { LoginPageComponent } from './core/auth/login-page.component';
 import { openSearchPanelGuard } from './features/search/open-search-panel.guard';
 
-export const APP_ROUTES: Routes = [
+const PROTECTED_ROUTES: Routes = [
   // Eagerly loaded — this is the main view
   {
     path: 'tag/:id/tasks',
@@ -162,4 +164,13 @@ export const APP_ROUTES: Routes = [
     canActivate: [DefaultStartPageGuard],
     component: TagTaskPageComponent,
   },
+];
+
+// Every app route requires login; only /login is public.
+export const APP_ROUTES: Routes = [
+  { path: 'login', component: LoginPageComponent },
+  ...PROTECTED_ROUTES.map((r) => ({
+    ...r,
+    canActivate: [authGuard, ...(r.canActivate || [])],
+  })),
 ];
